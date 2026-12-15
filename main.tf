@@ -109,6 +109,7 @@ locals {
       runners_update_interval_when_expecting = var.runner_worker_docker_autoscaler.update_interval_when_expecting
 
       runners_instance_ready_command = var.runner_worker_docker_autoscaler.instance_ready_command
+      reservation_throttling         = var.runner_worker_docker_autoscaler.reservation_throttling
 
       use_private_key = var.runner_worker.use_private_key && var.runner_worker.type == "docker-autoscaler"
 

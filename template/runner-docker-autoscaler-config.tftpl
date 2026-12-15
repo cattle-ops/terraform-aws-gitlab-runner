@@ -10,6 +10,9 @@
     max_instances = ${runners_max_instances}
 
     instance_ready_command="${runners_instance_ready_command}"
+%{~ if reservation_throttling != null }
+    reservation_throttling = ${reservation_throttling}
+%{~ endif }
 
     [runners.autoscaler.plugin_config] # plugin specific configuration (see plugin documentation)
       name = "${docker_autoscaling_name}"     # AWS Autoscaling Group name
