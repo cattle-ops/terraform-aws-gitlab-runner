@@ -760,7 +760,7 @@ variable "runner_worker_docker_autoscaler" {
     update_interval = The interval to check with the fleeting plugin for instance updates.
     update_interval_when_expecting = The interval to check with the fleeting plugin for instance updates when expecting a state change.
     instance_ready_command = Executes this command on each instance provisioned by the autoscaler to ensure that it is ready for use. A failure results in the instance being removed.
-    reservation_throttling = Stop asking GitLab for new jobs once the reservations reach the idle slots. Set to `false` to let jobs waiting in GitLab drive the scale-up. Defaults to the Runner's default, `true`.
+    reservation_throttling = Stop asking GitLab for new jobs once the reservations reach the idle slots minus `capacity_per_instance`. Set to `false`, with `preemptive_mode = false` in the policy, to let jobs waiting in GitLab drive the scale-up. Needs GitLab Runner 18.7 or later. Unset, the Runner's default `true` applies.
   EOT
   type = object({
     fleeting_plugin_version        = optional(string, "1.0.0")
