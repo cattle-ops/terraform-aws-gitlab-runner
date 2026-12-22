@@ -137,6 +137,7 @@ locals {
       runners_limit                             = var.runner_worker.type == "docker-autoscaler" ? var.runner_worker.max_jobs * var.runner_worker_docker_autoscaler.capacity_per_instance : var.runner_worker.max_jobs
       runners_concurrent                        = var.runner_manager.maximum_concurrent_jobs
       runners_environment_vars                  = jsonencode(var.runner_worker.environment_variables)
+      runners_feature_flags                     = var.runner_worker.feature_flags
       runners_pre_build_script                  = var.runner_worker_gitlab_pipeline.pre_build_script
       runners_post_build_script                 = var.runner_worker_gitlab_pipeline.post_build_script
       runners_pre_clone_script                  = var.runner_worker_gitlab_pipeline.pre_clone_script
