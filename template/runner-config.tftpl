@@ -29,7 +29,6 @@ connection_max_age = "${connection_max_age}"
     ${name} = ${enabled}
 %{ endfor ~}
 %{ endif ~}
-
 %{ if length(runners_allowed_docker_credential_helpers) > 0 ~}
   [runners.allowed_docker_credential_helpers]
 %{ for key, value in runners_allowed_docker_credential_helpers ~}
