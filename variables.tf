@@ -537,7 +537,7 @@ variable "runner_worker" {
     For detailed information, check https://docs.gitlab.com/runner/configuration/advanced-configuration.html#the-runners-section.
 
     environment_variables = List of environment variables to add to the Runner Worker (environment).
-    feature_flags = Map of feature flags to set in the Runner configuration, which a job cannot override, see https://docs.gitlab.com/runner/configuration/feature-flags/ (feature_flags).
+    feature_flags = Feature flags to turn on or off in the Runner configuration. A job cannot override them. See https://docs.gitlab.com/runner/configuration/feature-flags/ (feature_flags).
     max_jobs = Number of jobs which can be processed in parallel by the Runner Worker.
     output_limit = Sets the maximum build log size in kilobytes. Default is 4MB (output_limit).
     request_concurrency = Limit number of concurrent requests for new jobs from GitLab (default 1) (request_concurrency).
